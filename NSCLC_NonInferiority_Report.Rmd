@@ -1,0 +1,469 @@
+---
+title: "Design of a Phase III Non-Inferiority Trial for Metastatic Non-Small Cell Lung Cancer"
+author: "Charntel Kazingizi"
+date: "February 21, 2026"
+output:
+  html_document:
+    theme: journal
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+# Introduction
+Metastatic non-small-cell lung cancer (NSCLC) remains a leading cause of cancer-related mortality worldwide. In recent years, immune checkpoint inhibitors targeting the PD-1/PD-L1 pathway have substantially improved survival outcomes for patients with high PD-L1 expression. Among these therapies, pembrolizumab has become a first-line standard of care based on demonstrated survival benefit in large Phase III trials.
+
+Despite its clinical effectiveness, the high cost of immunotherapy presents significant challenges for healthcare systems and may limit access in resource-constrained settings. As a result, the development of lower-cost therapeutic alternatives that preserve the survival benefit of existing agents represents an important public health objective.
+
+This report proposes a Phase III, multi-center, randomized, non-inferiority clinical trial evaluating a lower-cost PD-1 inhibitor in patients with metastatic NSCLC and PD-L1 tumor proportion score ≥ 50%. Using evidence from the landmark KEYNOTE-024 trial, the study design and statistical framework are constructed to determine whether the investigational treatment is not unacceptably worse than pembrolizumab with respect to overall survival.
+
+A simulation-based power analysis grounded in survival modeling principles is conducted to determine the sample size required to achieve 90% power under the specified non-inferiority margin.
+
+
+# Background and Previous Evidence
+
+## Disease Overview and Clinical Impact
+
+Lung cancer remains the leading cause of cancer-related mortality worldwide, with non-small-cell lung cancer (NSCLC) accounting for approximately 85% of all cases. Historically, patients diagnosed with metastatic NSCLC experienced poor long-term survival, with five-year survival rates below 5% prior to the introduction of immunotherapy. The disease imposes substantial clinical and economic burdens due to intensive treatment requirements and prolonged disease management.
+
+## Current Standard Treatment
+
+The therapeutic landscape of metastatic NSCLC shifted significantly with the introduction of immune checkpoint inhibitors targeting the PD-1/PD-L1 pathway. Pembrolizumab is currently a first-line standard of care for patients with PD-L1 tumor proportion score (TPS) ≥ 50% and no EGFR or ALK alterations. By inhibiting the PD-1 receptor, pembrolizumab enhances immune-mediated tumor recognition and has demonstrated substantial survival benefit compared to platinum-based chemotherapy.
+
+Despite its clinical efficacy, the high annual cost of pembrolizumab presents barriers to access, particularly in resource-limited healthcare systems. This economic consideration motivates investigation of lower-cost therapeutic alternatives that preserve clinical effectiveness.
+
+## Evidence from KEYNOTE-024
+
+The proposed study design is informed by the five-year follow-up analysis of the Phase III KEYNOTE-024 trial (NCT02142738) reported by Reck et al. (2021). In this study, pembrolizumab significantly improved overall survival compared to platinum-based chemotherapy in patients with metastatic NSCLC and PD-L1 TPS ≥ 50%.
+
+Key findings include:
+
+-   **Median overall survival (OS):** 26.3 months in the pembrolizumab arm versus 13.4 months in the chemotherapy arm.\
+-   **Hazard ratio for death:** 0.62, corresponding to a 38% reduction in mortality risk.\
+-   **Five-year OS rate:** 31.9% in the pembrolizumab group.
+
+
+These results established pembrolizumab as the standard first-line therapy in this population and provide the benchmark against which the investigational treatment is evaluated. In particular, the reported median overall survival of 26.3 months serves as the basis for estimating the baseline hazard rate in the proposed study.
+
+By anchoring the design to published survival outcomes from a large Phase III trial, the present analysis ensures that the power calculation reflects realistic clinical expectations. The historical hazard ratio of 0.62 relative to chemotherapy further supports the clinical relevance of preserving survival benefit within a predefined non-inferiority margin.
+
+
+# Proposed Study Design
+
+## Study Objective
+
+The primary objective of this study is to evaluate whether a lower-cost PD-1 inhibitor is non-inferior to pembrolizumab with respect to overall survival in patients with previously untreated metastatic non-small-cell lung cancer (NSCLC) and PD-L1 tumor proportion score (TPS) ≥ 50%. 
+
+Non-inferiority is defined as demonstrating that the hazard ratio (HR) for death comparing the new treatment to pembrolizumab is less than the prespecified margin of 1.2. The objective will be evaluated using a Cox proportional hazards model within a non-inferiority testing framework.
+
+## Trial Design
+
+A Phase III, multi-center, randomized, controlled, non-inferiority clinical trial is proposed. Eligible participants will be randomly assigned in a 1:1 ratio to receive either standard pembrolizumab or the investigational lower-cost PD-1 inhibitor, thereby minimizing selection bias and balancing baseline characteristics between groups.
+
+Patients will be followed for a maximum of 60 months, with overall survival assessed throughout the study period. Administrative censoring will occur at 60 months.
+
+
+
+## Study Population
+
+The target population consists of adult patients (≥ 18 years) with:
+
+- Histologically confirmed metastatic non-small-cell lung cancer  
+- PD-L1 tumor proportion score (TPS) ≥ 50%  
+- No prior systemic therapy for metastatic disease  
+- No known EGFR or ALK genomic alterations  
+
+Patients with adequate organ function and performance status suitable for immunotherapy will be eligible. These criteria mirror those of the KEYNOTE-024 trial to ensure comparability with the historical evidence used to inform this design.
+
+## Treatment Groups
+
+Participants will be randomized to one of two groups:
+
+- **Control Arm:** Pembrolizumab administered according to current standard-of-care dosing guidelines.  
+- **Experimental Arm:** Lower-cost PD-1 inhibitor administered under an equivalent dosing schedule.
+
+Treatment will continue until disease progression, unacceptable toxicity, or completion of the planned treatment duration.
+
+## Outcome Measure
+
+The primary endpoint is overall survival (OS), defined as the time from randomization to death from any cause. For each subject, survival data will be represented as $(t_i, \delta_i)$, where $t_i$ denotes follow-up time and $\delta_i$ is the event indicator (1 = death, 0 = censored). Patients who remain alive at the end of the study period will be right-censored at their last known follow-up time.
+
+Overall survival is selected as the primary endpoint because it represents the most clinically meaningful and objective measure of treatment efficacy in metastatic NSCLC.
+
+## Covariates and Confounding Control
+
+Although randomization is expected to balance baseline characteristics across treatment groups, important prognostic covariates may include:
+
+- Age  
+- Sex  
+- Smoking history  
+- Baseline disease burden  
+- Performance status  
+
+Random allocation minimizes confounding by both measured and unmeasured factors. In secondary analyses, these covariates may be incorporated into a Cox proportional hazards model to adjust for residual imbalance and improve precision of the estimated treatment effect.
+
+
+# Statistical Methods
+
+## Survival Model
+
+Let $T$ denote the survival time from randomization to death. The primary endpoint, overall survival (OS), is analyzed using the Cox proportional hazards model. For subject $i$, the observed data are represented as $(t_i, \delta_i)$, where $t_i$ is the follow-up time and $\delta_i$ is the event indicator (1 if death occurred, 0 if censored).
+
+The hazard function is modeled as
+
+$$
+\lambda_i(t) = \lambda_0(t) \exp(\beta X_i),
+$$
+
+where $\lambda_0(t)$ is the baseline hazard function and $X_i$ is a binary treatment indicator (0 = pembrolizumab, 1 = investigational treatment). The hazard ratio (HR) comparing the investigational treatment to pembrolizumab is given by $\exp(\beta)$.
+
+The proportional hazards assumption implies that the hazard ratio remains constant over time.
+
+## Non-Inferiority Framework
+
+The study is designed as a non-inferiority trial. The non-inferiority margin is defined as a hazard ratio of 1.2, corresponding to a 20% allowable increase in the hazard of death.
+
+The hypotheses are formulated as:
+
+$$H_0: \text{HR} \ge 1.2$$
+
+$$H_1: \text{HR} < 1.2$$
+
+A one-sided significance level of $\alpha = 0.05$ is used. Let $\hat{\beta}$ denote the estimated log-hazard ratio and $SE(\hat{\beta})$ its standard error. The null hypothesis is rejected if
+
+$$\hat{\beta} + z_{1-\alpha} \cdot SE(\hat{\beta}) < \ln(1.2),$$
+
+which corresponds to the upper bound of the one-sided 95% confidence interval for the hazard ratio being less than 1.2.
+
+## Power Analysis Assumptions
+
+The power analysis is based on survival estimates reported in the five-year follow-up of the KEYNOTE-024 trial. The median overall survival in the pembrolizumab arm was 26.3 months.
+
+Assuming an exponential survival distribution, the baseline hazard rate is estimated as
+
+$$\lambda = \frac{\log(2)}{26.3}.$$
+
+The exponential model was selected for simulation due to its simplicity and its direct relationship between the hazard rate and median survival, facilitating calibration to published clinical trial results. Under the alternative hypothesis of equal efficacy between treatments (HR = 1), the investigational treatment is assumed to have the same hazard rate as pembrolizumab.
+
+Administrative censoring is applied at 60 months to reflect a fixed study duration. A one-sided significance level of 0.05 and target power of 0.90 are specified.
+
+## Simulation Procedure
+
+A simulation-based (Monte Carlo) power analysis was conducted to determine the required sample size. A simulation approach was chosen to explicitly account for administrative right-censoring and the variability inherent in time-to-event outcomes, both of which directly influence statistical power.
+
+For each candidate sample size:
+
+1. Survival times were generated from an exponential distribution with rate $\lambda$.
+2. Subjects were randomly assigned to treatment groups in a 1:1 ratio.
+3. Administrative censoring was applied at 60 months.
+4. A Cox proportional hazards model was fit to the simulated data.
+5. The non-inferiority decision rule was evaluated using the rejection criterion above.
+
+This procedure was repeated 5,000 times. Empirical power was estimated as the proportion of simulated trials in which the null hypothesis was rejected.
+
+
+
+
+# Results
+```{r, include=FALSE}
+# Loading the required packages:
+#This is required for Kaplan–Meier estimation (survfit) and Cox proportional hazards modeling (coxph)
+library(survival)
+
+#Defining the study parameters
+
+# Final chosen sample size (650 per arm thus 1300 total)
+n_per_arm <- 650
+n_total   <- 2 * n_per_arm
+
+# Number of Monte Carlo simulations for power estimation
+nsim      <- 5000
+
+# Median overall survival from KEYNOTE-024 (pembrolizumab arm)
+median_os <- 26.3
+
+
+# Converting median survival to exponential hazard rate:
+# lambda = log(2) / median
+lambda_control <- log(2) / median_os
+
+
+# Assuming equal efficacy under the alternative hypothesis (HR = 1)
+HR_true <- 1
+lambda_treatment <- lambda_control * HR_true
+
+
+
+# Non-inferiority margin (20% allowable increase in hazard)
+HR_margin <- 1.2
+
+
+# One-sided significance level
+alpha <- 0.05
+z_alpha <- qnorm(1 - alpha)
+
+
+# Administrative censoring at 60 months
+study_end <- 60
+```
+
+##  Kaplan–Meier Simulation
+
+
+To visually examine the assumed survival behavior under equal treatment efficacy, a single simulated trial with 650 participants per arm was generated. Figure 1 presents the corresponding Kaplan–Meier survival curves.
+
+```{r, echo=FALSE}
+set.seed(2024)
+
+# Generating exponential survival times
+time_control   <- rexp(n_per_arm, rate = lambda_control)
+time_treatment <- rexp(n_per_arm, rate = lambda_treatment)
+
+
+# Combining groups
+time <- c(time_control, time_treatment)
+treatment <- c(rep(0, n_per_arm), rep(1, n_per_arm))
+
+
+# Applying administrative censoring at study_end
+status <- ifelse(time <= study_end, 1, 0)
+time   <- pmin(time, study_end)
+
+
+# Fitting Kaplan–Meier curves
+fit_km <- survfit(Surv(time, status) ~ treatment)
+
+
+
+# Plotting survival curves
+plot(fit_km,
+     col = c("blue", "red"),
+     lwd = 2,
+     xlab = "Time (Months)",
+     ylab = "Survival Probability",
+     main = "Kaplan–Meier Curve (Simulated Trial)")
+
+legend("topright",
+       legend = c("Standard Pembrolizumab", "New Cheaper Treatment"),
+       col = c("blue", "red"),
+       lwd = 2)
+
+```
+
+
+The survival curves for the investigational treatment and pembrolizumab are nearly overlapping throughout the 60-month follow-up period, consistent with the assumption of equal hazard rates (HR = 1). This similarity reflects the simulation design, in which both groups were assigned identical exponential hazard rates derived from the reported median overall survival of 26.3 months in the KEYNOTE-024 trial.
+
+The gradual decline in survival probability is consistent with the exponential survival assumption, implying a constant hazard over time. Administrative censoring at 60 months is visible at the right boundary of the plot, where individuals remaining alive are treated as right-censored observations.
+
+Although this figure represents a single simulated dataset, it confirms that under the assumed alternative hypothesis of equivalent efficacy, no systematic separation between treatment groups is expected. This visual assessment supports the validity of the simulation framework used for the subsequent power analysis.
+
+
+
+```{r, include=FALSE}
+# Monte Carlo Power Simulation
+# Estimating power via 5000 simulated trials
+set.seed(123)
+
+reject_vec <- numeric(nsim) # Stores NI decision (0/1)
+hr_estimates <- numeric(nsim) # Stores estimated HRs
+
+for (i in 1:nsim) {
+  
+# Simulating exponential survival times
+  time_control   <- rexp(n_per_arm, rate = lambda_control)
+  time_treatment <- rexp(n_per_arm, rate = lambda_treatment)
+  
+  time <- c(time_control, time_treatment)
+  treatment <- c(rep(0, n_per_arm), rep(1, n_per_arm))
+  
+  
+# Administrative censoring
+  status <- ifelse(time <= study_end, 1, 0)
+  time   <- pmin(time, study_end)
+  
+# Fitting Cox proportional hazards model
+  fit <- coxph(Surv(time, status) ~ treatment)
+  
+  beta_hat <- coef(fit)
+  se_beta  <- sqrt(vcov(fit))
+  
+# Storing estimated hazard ratio
+  hr_estimates[i] <- exp(beta_hat)
+  
+# Non-inferiority test:
+# Reject H0 if upper CI bound < log(HR_margin)
+  test_stat <- beta_hat + z_alpha * se_beta
+  
+  reject_vec[i] <- (test_stat < log(HR_margin))
+}
+
+
+# Estimated empirical power
+power_estimate <- mean(reject_vec)
+power_estimate
+
+```
+
+
+
+
+
+## Distribution of Estimated Hazard Ratios
+
+To evaluate the variability of the estimated treatment effect under repeated sampling, 5,000 simulated trials were conducted using the specified sample size of 650 participants per arm. Figure 2 displays the empirical sampling distribution of the estimated hazard ratios obtained from these simulations.
+
+```{r, echo=FALSE}
+# Visualizing sampling distribution of HR estimates
+hist(hr_estimates,
+     breaks = 40,
+     col = "lightgray",
+     border = "white",
+     main = "Distribution of Estimated Hazard Ratios\n(5000 Simulations)",
+     xlab = "Estimated Hazard Ratio")
+
+# True HR
+abline(v = 1, col = "red", lwd = 2)
+
+# Non-inferiority margin
+abline(v = HR_margin, col = "blue", lwd = 2)
+
+legend("topright",
+       legend = c("True HR = 1", "Non-Inferiority Margin = 1.2"),
+       col = c("red", "blue"),
+       lwd = 2)
+
+```
+
+
+The distribution of estimated hazard ratios is centered near 1, consistent with the assumed true hazard ratio under the alternative hypothesis of equal efficacy between treatments. This confirms that the simulation procedure is unbiased with respect to the treatment effect parameter.
+
+The spread of the distribution reflects sampling variability inherent in finite clinical trials. Although the true hazard ratio is 1, individual simulated trials produce estimates both above and below this value, demonstrating the role of random variation in survival data.
+
+The non-inferiority margin (HR = 1.2) is shown to the right of the majority of simulated estimates. Importantly, most estimated hazard ratios fall well below this margin, indicating that in repeated trials under the assumed conditions, non-inferiority would be concluded with high probability.
+
+This figure provides a visual explanation for the estimated empirical power of approximately 90%, as the bulk of simulated treatment effect estimates satisfy the non-inferiority decision criterion.
+
+
+
+
+
+
+## Estimated Power
+
+Empirical power was estimated as the proportion of simulated trials in which the non-inferiority null hypothesis was rejected. With 650 participants per arm (1,300 total), the estimated power was:
+
+\[\hat{Power} = 0.9002.\]
+
+This value slightly exceeds the prespecified target power of 0.90, indicating that the proposed sample size is sufficient to detect non-inferiority under the assumed conditions.
+
+In practical terms, if the true hazard ratio is 1 (i.e., the investigational treatment truly has equivalent efficacy to pembrolizumab), approximately 90% of similarly designed trials would correctly conclude non-inferiority. This confirms that the study is adequately powered while avoiding unnecessary over-enrollment.
+
+
+## Power as a Function of Sample Size
+To determine the minimum sample size required to achieve the prespecified target power of 0.90, additional simulations were conducted across candidate sample sizes per arm. Figure 3 presents the relationship between sample size and empirical power.
+
+```{r, echo=FALSE}
+# Power as a Function of Sample Size
+# Evaluating power across candidate sample sizes
+sample_sizes <- c(500, 550, 600, 650, 700)
+power_values <- numeric(length(sample_sizes))
+
+nsim_curve <- 2000  # fewer simulations for speed (still stable)
+
+set.seed(456)
+
+for (j in seq_along(sample_sizes)) {
+  
+  n_per_arm_curve <- sample_sizes[j]
+  reject_vec_curve <- numeric(nsim_curve)
+  
+  for (i in 1:nsim_curve) {
+    
+    # Simulate survival times
+    time_control   <- rexp(n_per_arm_curve, rate = lambda_control)
+    time_treatment <- rexp(n_per_arm_curve, rate = lambda_treatment)
+    
+    time <- c(time_control, time_treatment)
+    treatment <- c(rep(0, n_per_arm_curve), rep(1, n_per_arm_curve))
+    
+    status <- ifelse(time <= study_end, 1, 0)
+    time   <- pmin(time, study_end)
+    
+    fit <- coxph(Surv(time, status) ~ treatment)
+    
+    beta_hat <- coef(fit)
+    se_beta  <- sqrt(vcov(fit))
+    
+    test_stat <- beta_hat + z_alpha * se_beta
+    
+    reject_vec_curve[i] <- (test_stat < log(HR_margin))
+  }
+  
+  power_values[j] <- mean(reject_vec_curve)
+}
+
+# Plot Power Curve
+plot(sample_sizes, power_values,
+     type = "b",
+     pch = 19,
+     lwd = 2,
+     xlab = "Sample Size per Arm",
+     ylab = "Estimated Power",
+     main = "Power vs Sample Size")
+
+abline(h = 0.90, col = "red", lwd = 2, lty = 2)
+```
+
+
+Estimated power increases monotonically with sample size, as expected under standard asymptotic theory. Smaller sample sizes (e.g., 500 or 550 per arm) yield power below the 0.90 threshold, indicating insufficient probability of correctly concluding non-inferiority under the assumed conditions.
+
+At 650 participants per arm, empirical power exceeds 0.90, representing the smallest evaluated sample size that satisfies the design criterion. Increasing the sample size further (e.g., 700 per arm) produces only modest gains in power relative to the additional enrollment burden.
+
+These results support the selection of 650 participants per arm (1,300 total) as an efficient and statistically justified design choice. This sample size balances adequate power with practical considerations related to cost, recruitment feasibility, and trial duration.
+
+
+
+# Discussion
+
+This report presents the design and power analysis of a proposed Phase III non-inferiority clinical trial evaluating a lower-cost PD-1 inhibitor in patients with metastatic non-small-cell lung cancer (NSCLC) and PD-L1 tumor proportion score ≥ 50%. Using survival estimates from the KEYNOTE-024 trial as the historical benchmark, a simulation-based power analysis was conducted to determine the sample size required to demonstrate non-inferiority with respect to overall survival.
+
+The results indicate that 650 participants per arm (1,300 total) are required to achieve approximately 90% power at a one-sided significance level of 0.05 when the true hazard ratio is 1. Under the specified assumptions, the majority of simulated trials produced hazard ratio estimates below the non-inferiority margin of 1.2, supporting the adequacy of the proposed sample size.
+
+From a clinical perspective, a non-inferiority design is appropriate because the investigational treatment is not intended to improve survival beyond the current standard, but rather to maintain comparable efficacy while potentially reducing financial burden. If the lower-cost therapy demonstrates similar survival outcomes, the public health implications could be substantial, particularly in healthcare systems with constrained resources.
+
+Several assumptions underlie this design. First, survival times were assumed to follow an exponential distribution, implying a constant hazard over time. While this assumption simplifies simulation and aligns with foundational survival modeling concepts covered in class, real-world survival data may exhibit non-constant hazards. However, the Cox proportional hazards model used for inference does not require specification of the baseline hazard function, making the approach robust to deviations from strict exponential behavior.
+
+Second, administrative right-censoring at 60 months was incorporated to reflect a fixed study duration. This censoring mechanism directly influences power, which justified the use of a simulation-based approach rather than relying solely on closed-form approximations. By explicitly modeling time-to-event data with censoring, the analysis more accurately reflects the structure of a real clinical trial.
+
+Third, the analysis assumed equal true hazard rates between treatments under the alternative hypothesis (HR = 1). If the investigational therapy were modestly inferior (e.g., HR slightly above 1), a larger sample size would be required to maintain 90% power. Thus, the proposed enrollment target is conditional on the assumption of equivalent efficacy.
+
+Randomization serves as the primary mechanism for controlling confounding, balancing both measured and unmeasured baseline characteristics across treatment groups. Although covariate adjustment was not incorporated into the simulation framework, inclusion of prognostic variables in the final Cox model could improve precision of the treatment effect estimate.
+
+Overall, the proposed design reflects the methodological principles of survival analysis covered in this course, including right-censoring, proportional hazards modeling, non-inferiority hypothesis testing, and simulation-based power estimation. The results provide a statistically justified sample size recommendation grounded in historical survival data.
+
+#  Conclusion
+
+A Phase III randomized non-inferiority trial is proposed to evaluate a lower-cost PD-1 inhibitor compared to pembrolizumab in patients with metastatic NSCLC and PD-L1 tumor proportion score ≥ 50%. Using a simulation-based power analysis informed by the KEYNOTE-024 trial, a total sample size of 1,300 participants (650 per arm) is required to achieve approximately 90% power at a one-sided 0.05 significance level.
+
+Under the specified assumptions, the proposed study is adequately powered to determine whether the investigational treatment preserves the survival benefit of pembrolizumab within a clinically acceptable margin. This design provides a statistically rigorous framework for evaluating cost-effective therapeutic alternatives in advanced lung cancer.
+
+
+
+
+
+# References
+
+O’Connell, M. (2026). *STA 562: Survival Analysis and Clinical Trial Methods* [Course notes]. Department of Statistics.
+
+Reck, M., Rodriguez-Abreu, D., Robinson, A. G., Hui, R., Csoszi, T., Fulop, A., ... & Brahmer, J. R. (2021). Five-year outcomes with pembrolizumab versus chemotherapy for metastatic non-small-cell lung cancer with PD-L1 tumor proportion score ≥ 50%. *Journal of Clinical Oncology*, 39(21), 2339–2349. https://doi.org/10.1200/JCO.21.00174
+
+ClinicalTrials.gov. (2023). Pembrolizumab versus platinum-based chemotherapy for PD-L1 positive non-small cell lung cancer (KEYNOTE-024). Identifier: NCT02142738. Retrieved from https://clinicaltrials.gov/study/NCT02142738
+
+American Cancer Society. (2024). Cancer Facts & Figures 2024. https://www.cancer.org

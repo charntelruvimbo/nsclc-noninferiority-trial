@@ -1,0 +1,250 @@
+---
+title: "Non-Inferiority Survival Trial: NSCLC"
+author: "Charntel Kazingizi"
+date: "2026-02-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+# Loading the required packages:
+```{r}
+#This is required for Kaplan–Meier estimation (survfit) and Cox proportional hazards modeling (coxph)
+library(survival)
+```
+
+
+
+
+#Defining the study parameters
+```{r}
+# Final chosen sample size (650 per arm thus 1300 total)
+n_per_arm <- 650
+n_total   <- 2 * n_per_arm
+
+# Number of Monte Carlo simulations for power estimation
+nsim      <- 5000
+
+# Median overall survival from KEYNOTE-024 (pembrolizumab arm)
+median_os <- 26.3
+
+
+# Converting median survival to exponential hazard rate:
+# lambda = log(2) / median
+lambda_control <- log(2) / median_os
+
+
+# Assuming equal efficacy under the alternative hypothesis (HR = 1)
+HR_true <- 1
+lambda_treatment <- lambda_control * HR_true
+
+
+
+# Non-inferiority margin (20% allowable increase in hazard)
+HR_margin <- 1.2
+
+
+# One-sided significance level
+alpha <- 0.05
+z_alpha <- qnorm(1 - alpha)
+
+
+# Administrative censoring at 60 months
+study_end <- 60
+```
+
+
+
+# Kaplan–Meier Curve (Single Simulated Trial)
+```{r}
+set.seed(2024)
+
+# Generating exponential survival times
+time_control   <- rexp(n_per_arm, rate = lambda_control)
+time_treatment <- rexp(n_per_arm, rate = lambda_treatment)
+
+
+# Combining groups
+time <- c(time_control, time_treatment)
+treatment <- c(rep(0, n_per_arm), rep(1, n_per_arm))
+
+
+# Applying administrative censoring at study_end
+status <- ifelse(time <= study_end, 1, 0)
+time   <- pmin(time, study_end)
+
+
+# Fitting Kaplan–Meier curves
+fit_km <- survfit(Surv(time, status) ~ treatment)
+
+
+
+# Plotting survival curves
+plot(fit_km,
+     col = c("blue", "red"),
+     lwd = 2,
+     xlab = "Time (Months)",
+     ylab = "Survival Probability",
+     main = "Kaplan–Meier Curve (Simulated Trial)")
+
+legend("topright",
+       legend = c("Standard Pembrolizumab", "New Cheaper Treatment"),
+       col = c("blue", "red"),
+       lwd = 2)
+
+```
+
+
+The Kaplan–Meier curves from a single simulated trial illustrate similar survival patterns between the standard pembrolizumab arm and the proposed lower-cost treatment under the assumption of equal hazard (HR = 1). Administrative censoring was applied at 60 months.
+
+
+
+
+
+# Monte Carlo Power Simulation
+```{r}
+# Estimating power via 5000 simulated trials
+set.seed(123)
+
+reject_vec <- numeric(nsim) # Stores NI decision (0/1)
+hr_estimates <- numeric(nsim) # Stores estimated HRs
+
+for (i in 1:nsim) {
+  
+# Simulating exponential survival times
+  time_control   <- rexp(n_per_arm, rate = lambda_control)
+  time_treatment <- rexp(n_per_arm, rate = lambda_treatment)
+  
+  time <- c(time_control, time_treatment)
+  treatment <- c(rep(0, n_per_arm), rep(1, n_per_arm))
+  
+  
+# Administrative censoring
+  status <- ifelse(time <= study_end, 1, 0)
+  time   <- pmin(time, study_end)
+  
+# Fitting Cox proportional hazards model
+  fit <- coxph(Surv(time, status) ~ treatment)
+  
+  beta_hat <- coef(fit)
+  se_beta  <- sqrt(vcov(fit))
+  
+# Storing estimated hazard ratio
+  hr_estimates[i] <- exp(beta_hat)
+  
+# Non-inferiority test:
+# Reject H0 if upper CI bound < log(HR_margin)
+  test_stat <- beta_hat + z_alpha * se_beta
+  
+  reject_vec[i] <- (test_stat < log(HR_margin))
+}
+
+
+# Estimated empirical power
+power_estimate <- mean(reject_vec)
+power_estimate
+
+```
+
+
+
+
+Using 5000 Monte Carlo simulations, the estimated power to demonstrate non-inferiority with a margin of HR = 1.2 and 650 participants per arm was approximately 0.90.
+
+
+
+
+
+
+
+
+# Distribution of Estimated Hazard Ratios
+```{r}
+# Visualizing sampling distribution of HR estimates
+hist(hr_estimates,
+     breaks = 40,
+     col = "lightgray",
+     border = "white",
+     main = "Distribution of Estimated Hazard Ratios\n(5000 Simulations)",
+     xlab = "Estimated Hazard Ratio")
+
+# True HR
+abline(v = 1, col = "red", lwd = 2)
+
+# Non-inferiority margin
+abline(v = HR_margin, col = "blue", lwd = 2)
+
+legend("topright",
+       legend = c("True HR = 1", "Non-Inferiority Margin = 1.2"),
+       col = c("red", "blue"),
+       lwd = 2)
+
+```
+
+
+The sampling distribution of estimated hazard ratios across 5000 simulated trials is centered near 1, consistent with the assumed true hazard ratio. The non-inferiority margin (HR = 1.2) lies to the right of most estimates, supporting the achieved power.
+
+
+
+# Power as a Function of Sample Size
+```{r}
+
+# Evaluating power across candidate sample sizes
+sample_sizes <- c(500, 550, 600, 650, 700)
+power_values <- numeric(length(sample_sizes))
+
+nsim_curve <- 2000  # fewer simulations for speed (still stable)
+
+set.seed(456)
+
+for (j in seq_along(sample_sizes)) {
+  
+  n_per_arm_curve <- sample_sizes[j]
+  reject_vec_curve <- numeric(nsim_curve)
+  
+  for (i in 1:nsim_curve) {
+    
+    # Simulate survival times
+    time_control   <- rexp(n_per_arm_curve, rate = lambda_control)
+    time_treatment <- rexp(n_per_arm_curve, rate = lambda_treatment)
+    
+    time <- c(time_control, time_treatment)
+    treatment <- c(rep(0, n_per_arm_curve), rep(1, n_per_arm_curve))
+    
+    status <- ifelse(time <= study_end, 1, 0)
+    time   <- pmin(time, study_end)
+    
+    fit <- coxph(Surv(time, status) ~ treatment)
+    
+    beta_hat <- coef(fit)
+    se_beta  <- sqrt(vcov(fit))
+    
+    test_stat <- beta_hat + z_alpha * se_beta
+    
+    reject_vec_curve[i] <- (test_stat < log(HR_margin))
+  }
+  
+  power_values[j] <- mean(reject_vec_curve)
+}
+
+# Plot Power Curve
+plot(sample_sizes, power_values,
+     type = "b",
+     pch = 19,
+     lwd = 2,
+     xlab = "Sample Size per Arm",
+     ylab = "Estimated Power",
+     main = "Power vs Sample Size")
+
+abline(h = 0.90, col = "red", lwd = 2, lty = 2)
+```
+
+
+
+Estimated power increases with sample size per arm. Approximately 650 participants per arm is the smallest sample size achieving the target 90% power under the assumed model.
+
+
